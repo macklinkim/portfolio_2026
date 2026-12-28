@@ -51,9 +51,9 @@ export function LogWatch() {
     ).to(at, { line: LAST, duration, ease: 'none', onUpdate: () => setPassed(Math.floor(at.line)) }, 0)
   }
 
-  const pinned = (tl: gsap.core.Timeline) => {
+  const pinned = (tl: gsap.core.Timeline, hold: () => void) => {
     flow(tl, 3)
-    tl.to({}, { duration: 0.4 })
+    hold()
     return finish
   }
   const stacked = () => {
@@ -62,7 +62,7 @@ export function LogWatch() {
   }
 
   return (
-    <Scene id="logwatch" screens={3} className="logwatch" pinned={pinned} stacked={stacked}>
+    <Scene id="logwatch" pace={0.88} className="logwatch" pinned={pinned} stacked={stacked}>
       <div className="logwatch-text">
         <h2 id="logwatch-title" className="scene-title">
           {logwatch.title}

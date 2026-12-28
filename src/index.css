@@ -638,7 +638,7 @@ html[data-motion='reduced'] :is(.flap-fall, .flap-land) {
   background: #5a533e;
   transition: background-color 0.3s;
 }
-.pin[data-applied='true'][data-on='true'] b {
+.pin[data-on='true'] b {
   background: var(--color-clear);
 }
 

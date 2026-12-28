@@ -2,7 +2,8 @@ import { readdirSync, readFileSync } from 'node:fs'
 
 const banned = [
   [/01\d-\d{3,4}-\d{4}/, '전화번호'],
-  [/[\w.]+@(naver|gmail)\.com/, '이메일'],
+  // 연락처로 공개하는 주소 하나만 허용한다
+  [/\b(?!kopsert@naver\.com)[\w.]+@(naver|gmail)\.com/, '공개하지 않는 이메일'],
   [/TOEIC 835|토익 835/, '만료된 어학 성적'],
   [/7년 11개월|신원글로벌|관제 파일럿/, '옛 이력'],
   [/35대/, '고객사 수를 서버 수로 쓴 옛 표기'],

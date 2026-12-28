@@ -23,14 +23,14 @@ export function Contact() {
         연락하기
       </h2>
       <p className="mt-8 max-w-[48ch] text-lg leading-relaxed break-keep text-dust">
-        코드는 GitHub에, 개발하며 쓴 글은 Velog에 있습니다.
+        메일로 연락 주세요. 코드는 GitHub에 있습니다.
       </p>
       <div className="mt-9 flex flex-wrap gap-3">
-        <a href={profile.github} target="_blank" rel="noreferrer" className="btn btn-signal">
-          GitHub
+        <a href={`mailto:${profile.email}`} className="btn btn-signal">
+          {profile.email}
         </a>
-        <a href={profile.velog} target="_blank" rel="noreferrer" className="btn btn-quiet">
-          Velog
+        <a href={profile.github} target="_blank" rel="noreferrer" className="btn btn-quiet">
+          GitHub
         </a>
       </div>
     </section>

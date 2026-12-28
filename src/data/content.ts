@@ -7,7 +7,7 @@ export const profile = {
   name: '김천호',
   intro: ['33개 고객사 LMS를 개발·운영하는', '8년차 백엔드·풀스택 개발자'],
   github: 'https://github.com/macklinkim',
-  velog: 'https://velog.io/@mackhokim',
+  email: 'kopsert@naver.com',
 } as const
 
 export const fleet = { webServers: 55, customers: 33 } as const
@@ -19,8 +19,8 @@ export const deploy = {
     '고객사마다 따로 설치된 서버에 사람이 파일을 보내던 일을, 버튼 하나로 끝나는 배포 체계로 바꿨습니다.',
   /** 커밋마다 컴파일을 검사하는 파일 수 */
   files: 2000,
-  /** 배포 agent를 설치한 고객사 수. 동시에 배포한 수가 아니다. */
-  installed: 30,
+  /** 배포 agent를 설치한 고객사 수(2026-12-29 사용자 확인: 전체 완료). 동시에 배포한 수가 아니다. */
+  installed: 33,
   customers: 33,
   /** 고객사 서버에서 잰 반영 시간(초) */
   seconds: 9,
@@ -30,7 +30,7 @@ export const deploy = {
   },
   install: {
     name: 'agent 설치',
-    body: '고객사 서버에서 배포를 받는 agent를 직접 개발했습니다. 33곳 중 30곳에 WAS 재시작 없이 설치했습니다.',
+    body: '고객사 서버에서 배포를 받는 agent를 직접 개발했습니다. WAS를 재시작하지 않는 방식으로 33곳 전체와 데모·개발·운영 테스트 서버에 설치했습니다.',
   },
   release: {
     name: '고객사 반영',
@@ -52,10 +52,10 @@ export const encrypt = {
   intro: '개인정보 37개 항목을 AES-GCM으로 암호화했습니다. 고객사 33곳에 쌓여 있던 202만 건은 약 6분에 전환했습니다.',
   rows: 202,
   customers: 33,
-  applied: 32,
   keys: {
     name: '고객사별 KMS 키',
-    body: '고객사마다 다른 AWS KMS 키로 데이터 키를 보호합니다. 33곳 중 32곳을 51분에 적용했고, WAS 재시작과 원복은 없었습니다.',
+    // 51분은 32곳을 적용한 시간이다. 33곳 전체와 테스트 서버 적용은 2026-12-29 사용자 확인.
+    body: '고객사마다 다른 AWS KMS 키로 데이터 키를 보호합니다. 대부분을 51분 만에 WAS 재시작 없이 적용했고, 지금은 33곳 전체와 데모·개발·운영 테스트 서버까지 마쳤습니다.',
   },
   password: {
     name: '비밀번호 Argon2id',

@@ -21,7 +21,7 @@ export function Deploy() {
   }, [])
   const showInstalled = useCallback((n: number) => setInstalled(Math.round(n)), [])
 
-  const pinned = (tl: gsap.core.Timeline) => {
+  const pinned = (tl: gsap.core.Timeline, hold: () => void) => {
     const file = { progress: 0 }
     const agent = { count: 0 }
     showFiles(0)
@@ -30,7 +30,8 @@ export function Deploy() {
     tl.set('.rail-fill', { scaleX: 1 / 6 })
       .set('.rail-packet', { xPercent: 100 / 6 })
       .to(file, { progress: 1, duration: 1.4, ease: 'none', onUpdate: () => showFiles(file.progress) })
-      .to('.deploy-track', { xPercent: -100 / 3, ...ride }, 'toInstall')
+    hold()
+    tl.to('.deploy-track', { xPercent: -100 / 3, ...ride }, 'toInstall')
       .to('.rail-fill', { scaleX: 3 / 6, ...ride }, 'toInstall')
       .to('.rail-packet', { xPercent: 300 / 6, ...ride }, 'toInstall')
       .to(agent, {
@@ -39,10 +40,11 @@ export function Deploy() {
         ease: 'none',
         onUpdate: () => showInstalled(agent.count),
       })
-      .to('.deploy-track', { xPercent: -200 / 3, ...ride }, 'toRelease')
+    hold()
+    tl.to('.deploy-track', { xPercent: -200 / 3, ...ride }, 'toRelease')
       .to('.rail-fill', { scaleX: 5 / 6, ...ride }, 'toRelease')
       .to('.rail-packet', { xPercent: 500 / 6, ...ride }, 'toRelease')
-      .to({}, { duration: 0.35 })
+    hold()
     return finish
   }
 
@@ -74,7 +76,7 @@ export function Deploy() {
   }
 
   return (
-    <Scene id="deploy" screens={3.6} className="deploy" pinned={pinned} stacked={stacked}>
+    <Scene id="deploy" pace={0.73} className="deploy" pinned={pinned} stacked={stacked}>
       <div className="deploy-track">
         <Rail />
 
@@ -111,7 +113,7 @@ export function Deploy() {
               <FlipBoard
                 text={String(installed)}
                 length={2}
-                label={`${deploy.customers}곳 중 ${deploy.installed}곳`}
+                label={`${deploy.customers}곳 모두`}
                 className="text-[5.5rem] text-ivory md:text-[8.5rem]"
               />
               <span aria-hidden="true" className="pb-3 text-xl text-dust">

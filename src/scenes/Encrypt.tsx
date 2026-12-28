@@ -29,15 +29,14 @@ const pins = Array.from({ length: encrypt.customers }, (_, i) => {
   // 가운데 근처면 이미 맞은 것처럼 보이므로 벌려 둔다
   return Math.abs(offset) < 14 ? offset + 28 : offset
 })
-const isApplied = (i: number) => i < encrypt.applied
 
 export function Encrypt() {
   const [rows, setRows] = useState<number>(encrypt.rows)
-  const [applied, setApplied] = useState<number>(encrypt.applied)
+  const [applied, setApplied] = useState<number>(encrypt.customers)
 
   const finish = () => {
     setRows(encrypt.rows)
-    setApplied(encrypt.applied)
+    setApplied(encrypt.customers)
   }
 
   const scan = (tl: gsap.core.Timeline, duration: number) => {
@@ -53,7 +52,7 @@ export function Encrypt() {
     const count = { keys: 0 }
     setApplied(0)
     tl.from(
-      '.pin[data-applied="true"]',
+      '.pin',
       {
         y: (i: number) => pins[i],
         duration: duration * 0.3,
@@ -63,19 +62,19 @@ export function Encrypt() {
       'lock',
     ).to(
       count,
-      { keys: encrypt.applied, duration, ease: 'none', onUpdate: () => setApplied(Math.round(count.keys)) },
+      { keys: encrypt.customers, duration, ease: 'none', onUpdate: () => setApplied(Math.round(count.keys)) },
       'lock',
     )
   }
 
-  const pinned = (tl: gsap.core.Timeline) => {
+  const pinned = (tl: gsap.core.Timeline, hold: () => void) => {
     scan(tl, 1.6)
-    tl.to({}, { duration: 0.15 })
-      .to('.vault-data', { yPercent: -112, duration: 0.8, ease: 'power2.inOut' }, 'keys')
+    hold()
+    tl.to('.vault-data', { yPercent: -112, duration: 0.8, ease: 'power2.inOut' }, 'keys')
       .from('.vault-keys', { yPercent: 112, duration: 0.8, ease: 'power2.inOut' }, 'keys')
       .addLabel('lock', '>-0.1')
     lock(tl, 1.4)
-    tl.to({}, { duration: 0.4 })
+    hold()
     return finish
   }
 
@@ -88,7 +87,7 @@ export function Encrypt() {
   }
 
   return (
-    <Scene id="encrypt" screens={3} className="vault" pinned={pinned} stacked={stacked}>
+    <Scene id="encrypt" pace={0.7} className="vault" pinned={pinned} stacked={stacked}>
       <div className="vault-head">
         <div>
           <h2 id="encrypt-title" className="scene-title">
@@ -124,14 +123,8 @@ export function Encrypt() {
 
         <div className="vault-keys">
           <div aria-hidden="true" className="pins">
-            {pins.map((offset, i) => (
-              <span
-                key={i}
-                className="pin"
-                data-applied={isApplied(i)}
-                data-on={i < applied}
-                style={isApplied(i) ? undefined : { transform: `translateY(${offset}px)` }}
-              >
+            {pins.map((_, i) => (
+              <span key={i} className="pin" data-on={i < applied}>
                 <i />
                 <b />
               </span>
@@ -142,7 +135,7 @@ export function Encrypt() {
               <FlipBoard
                 text={String(applied)}
                 length={2}
-                label={`${encrypt.customers}곳 중 ${encrypt.applied}곳`}
+                label={`${encrypt.customers}곳 모두`}
                 className="text-6xl lg:text-7xl"
               />
               <span aria-hidden="true" className="pb-1 text-xl text-dust">

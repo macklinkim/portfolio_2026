@@ -9,10 +9,10 @@ export function Archive() {
   /** null이면 고정하지 않은 상태: 모든 단계를 같은 밝기로 보여준다 */
   const [step, setStep] = useState<number | null>(null)
 
-  const pinned = (tl: gsap.core.Timeline) => {
+  const pinned = (tl: gsap.core.Timeline, hold: () => void) => {
     const frames = gsap.utils.toArray<HTMLElement>('.frame')
     setStep(0)
-    tl.to({}, { duration: 0.35 })
+    hold()
     for (let i = 1; i <= last; i++) {
       const at = `step${i}`
       tl.addLabel(at).from(frames[i], { yPercent: 130, duration: 1, ease: 'power2.out' }, at)
@@ -20,7 +20,7 @@ export function Archive() {
         const depth = i - k
         tl.to(frames[k], { y: depth * -22, scale: 1 - depth * 0.045, duration: 1, ease: 'power2.out' }, at)
       }
-      tl.to({}, { duration: 0.35 })
+      hold()
     }
     tl.eventCallback('onUpdate', () => {
       const time = tl.time()
@@ -46,7 +46,7 @@ export function Archive() {
 
   return (
     <>
-      <Scene id="archive" screens={3.4} className="archive" pinned={pinned} stacked={stacked}>
+      <Scene id="archive" pace={0.77} className="archive" pinned={pinned} stacked={stacked}>
         <div className="archive-head">
           <h2 id="archive-title" className="scene-title">
             {archive.title}

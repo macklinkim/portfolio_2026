@@ -45,7 +45,7 @@ export function scrollToSceneEnd(sceneId: string, element: HTMLElement, onArrive
   if (lenis) {
     lenis.scrollTo(pinned?.pin ? pinned.end - 2 : element, {
       // 중간 단계가 눈에 들어올 만큼 고르게 지나간다
-      duration: pinned?.pin ? 4.5 : 1.6,
+      duration: pinned?.pin ? 5.5 : 1.6,
       easing: (t) => (1 - Math.cos(Math.PI * t)) / 2,
       onComplete: onArrive,
     })
