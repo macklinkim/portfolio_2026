@@ -4,9 +4,13 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { FlipBoard } from '../components/FlipBoard'
 import { career, education } from '../data/content'
+import { HOLD_PX } from '../motion/hold'
 import { useMotionMode } from '../motion/motionMode'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
+
+/** 막대가 다 찼을 때 목록 끝과 화면 아래 사이의 간격. 섹션 아래 여백(pb-24)과 같다. */
+const END_GAP = 96
 
 export function Career() {
   const root = useRef<HTMLElement>(null)
@@ -15,14 +19,20 @@ export function Career() {
 
   useGSAP(
     () => {
-      gsap.utils.toArray<HTMLElement>('.stop').forEach((stop, i) => {
-        ScrollTrigger.create({
-          trigger: stop,
-          start: 'top 55%',
-          end: 'bottom 55%',
-          onToggle: ({ isActive }) => isActive && setCurrent(i),
-        })
-        if (mode === 'reduced') return
+      const stops = gsap.utils.toArray<HTMLElement>('.stop')
+      const list = root.current!.querySelector<HTMLElement>('.stops')!
+      // 막대 끝이 지나간 마지막 회사를 켠다
+      const reach = (progress: number) => {
+        const tip = progress * list.offsetHeight
+        setCurrent(Math.max(stops.findLastIndex((stop) => stop.offsetTop <= tip), 0))
+      }
+      // 목록 끝이 화면 아래에 들어올 때 막대도 끝난다
+      const range = { trigger: list, start: 'top 55%', end: `bottom bottom-=${END_GAP}` }
+      if (mode === 'reduced') {
+        ScrollTrigger.create({ ...range, onUpdate: ({ progress }) => reach(progress) })
+        return
+      }
+      stops.forEach((stop) => {
         gsap.from(stop.querySelector('.stop-body'), {
           x: 48,
           opacity: 0,
@@ -31,11 +41,18 @@ export function Career() {
           scrollTrigger: { trigger: stop, start: 'top 82%', once: true },
         })
       })
-      if (mode === 'reduced') return
       gsap.from('.stops-line', {
         scaleY: 0,
         ease: 'none',
-        scrollTrigger: { trigger: '.stops', start: 'top 55%', end: 'bottom 55%', scrub: 0.4 },
+        onUpdate() {
+          reach(this.progress())
+        },
+        scrollTrigger: { ...range, scrub: 0.4 },
+      })
+      // 다 채운 화면에서 멈춘다. 왼쪽 칸은 sticky라 함께 머문다.
+      const mm = gsap.matchMedia()
+      mm.add('(min-width: 1024px)', () => {
+        ScrollTrigger.create({ trigger: list, start: range.end, end: `+=${HOLD_PX}`, pin: true })
       })
     },
     { scope: root, dependencies: [mode], revertOnUpdate: true },

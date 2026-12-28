@@ -8,7 +8,8 @@ import { Deploy } from './scenes/Deploy'
 import { Encrypt } from './scenes/Encrypt'
 import { LogWatch } from './scenes/LogWatch'
 import { Archive } from './scenes/Archive'
-import { Harness } from './scenes/Harness'
+import { Toolkit } from './scenes/Toolkit'
+import { Guard } from './scenes/Guard'
 import { Projects } from './scenes/Projects'
 import { Career } from './scenes/Career'
 import { Skills } from './scenes/Skills'
@@ -31,7 +32,8 @@ function App() {
         <Encrypt />
         <LogWatch />
         <Archive />
-        <Harness />
+        <Toolkit />
+        <Guard />
         <Projects />
         <Career />
         <Skills />

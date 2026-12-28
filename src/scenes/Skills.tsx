@@ -60,7 +60,7 @@ export function Skills() {
         </div>
       </div>
 
-      <h3 className="mt-24 text-2xl font-semibold lg:mt-32">자격과 어학</h3>
+      <h3 className="mt-24 text-2xl font-semibold lg:mt-32">자격·어학·교육</h3>
       <dl className="spec mt-8">
         {certificates.map(({ name, date }) => (
           <div key={name}>

@@ -10,6 +10,7 @@ const stops = [
   { id: 'logwatch', label: '로그 관제' },
   { id: 'archive', label: '맑은 아카이브' },
   { id: 'harness', label: 'AI 작업 환경' },
+  { id: 'guard', label: 'AI 안전장치' },
   { id: 'projects', label: '개인 프로젝트' },
   { id: 'career', label: '경력' },
   { id: 'skills', label: '기술' },

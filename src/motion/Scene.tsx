@@ -2,12 +2,10 @@ import { useRef, type ReactNode } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
+import { HOLD_PX } from './hold'
 import { useMotionMode } from './motionMode'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
-
-/** 완성된 화면에서 머무는 스크롤 거리. 배율 125% PC에서 휠 한 칸이 125px이고, 재어 보면 3~4칸 멈춘다. */
-const HOLD_PX = 550
 
 type SceneProps = {
   id: string

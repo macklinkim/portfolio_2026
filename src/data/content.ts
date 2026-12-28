@@ -91,17 +91,48 @@ export const archive = {
   ],
 } as const
 
+/** 규모는 AI_AX_경력사실_등록부(2026-10-07 측정). servers의 합이 8, skills의 합이 14다. */
 export const harness = {
   title: 'AI 작업 환경',
-  intro: 'AI에게 DB, 서버, 파일을 연결하는 MCP 서버 8종과 작업 지침(스킬) 14종을 만들었습니다. AI가 내린 명령은 실행 전에 자동 검사를 거칩니다.',
+  intro: 'AI 코딩 도구가 실제 업무를 할 수 있게 DB, 서버, 파일을 연결하는 MCP 서버와 작업 지침(스킬)을 만들었습니다.',
+  client: ['Claude Code', 'Codex'],
+  servers: [
+    { name: 'DB 조회', count: 3, note: '로컬·개발·운영 DB, 조회 명령만 통과' },
+    { name: '서버 파일', count: 2, note: '개발·운영 서버, 쓰기 전에 자동 백업' },
+    { name: '고객사 배포', count: 1, note: '반영하기 전에 모의 실행' },
+    { name: '파일 전송', count: 1, note: '보낸 뒤 크기 확인' },
+    { name: '코드 검색', count: 1, note: '이름을 몰라도 뜻으로 검색' },
+  ],
+  skills: [
+    { group: '접수·계획', items: ['이슈 첨부 수집', '계획서 실행'] },
+    { group: '개발', items: ['화면·로직 함께 수정', '사내 규칙 코드 리뷰', '입력용 글 정리'] },
+    { group: '검증', items: ['검증 브라우저 실행', '열어 둔 탭 확인'] },
+    { group: '배포', items: ['배포 전 점검', '배포 문구 작성'] },
+    { group: '인계', items: ['작업 이어받기', '작업 마무리', '세션 기록 정리', '리뷰 받기', '작업 넘기기'] },
+  ],
+  knowledge:
+    '업무에서 알게 된 내용은 위키 90페이지와 작업 기록 374건에 남겨, 대화가 끊겨도 AI가 이어서 일합니다(2026.10 기준).',
+} as const
+
+export const guard = {
+  title: 'AI 안전장치',
+  intro: 'AI가 내린 명령은 실행 전에 자동 검사를 거칩니다. 조회는 통과시키고, 되돌릴 수 없는 명령은 막습니다.',
   commands: [
     { text: 'DELETE FROM member', pass: false, reason: '운영 DB는 읽기 전용입니다' },
     { text: 'SELECT COUNT(*) FROM course', pass: true, reason: '조회만 하는 명령입니다' },
     { text: 'rm -rf /data', pass: false, reason: '되돌릴 수 없는 삭제입니다' },
     { text: 'git diff', pass: true, reason: '변경 내용만 확인합니다' },
   ],
-  flow: ['접수', '조사', '계획', '검토', '승인'],
-  flowBody: 'Jira 접수부터 승인까지는 LangGraph로 연결해 실제 업무에 쓰고 있습니다.',
+  approval: {
+    name: '사람이 승인하는 업무 흐름',
+    stops: ['접수', '조사', '계획', '검토', '승인'],
+    body: 'Jira 접수부터 승인까지 LangGraph로 연결해 실제 업무에 쓰고 있습니다. 진행 상태를 PostgreSQL에 저장해 중간에 끊겨도 이어서 처리합니다.',
+  },
+  evals: {
+    name: 'AI 지침 평가',
+    count: 21,
+    body: '실제 운영 문제에서 뽑은 질문 21개로 지침을 넣은 답과 뺀 답을 비교합니다. 지나치게 막는지도 확인합니다.',
+  },
 } as const
 
 const repo = (name: string) => `${profile.github}/${name}`
@@ -295,6 +326,7 @@ export const skills: { group: string; items: { name: string; used: (CompanyId | 
 export const certificates = [
   { name: 'AWS Certified AI Practitioner', date: '2026.12' },
   { name: 'TOEIC 815', date: '2026.11' },
+  { name: 'Anthropic Academy AI 과정 7개 수료', date: '2026.10' },
   { name: 'CS리더스관리사', date: '2026.06' },
   { name: '리눅스마스터', date: '2014.09' },
   { name: 'OCJP', date: '2014.09' },
