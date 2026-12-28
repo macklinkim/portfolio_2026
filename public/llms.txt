@@ -1,29 +1,31 @@
-# 김천호 (Mack) — 풀스택 소프트웨어 엔지니어
+# 김천호 · 백엔드·풀스택 개발자
 
-> 백엔드 중심 풀스택 소프트웨어 엔지니어 김천호(Mack)의 1페이지 포트폴리오.
-> 약 7년 11개월 경력. AI를 쓰는 데 그치지 않고 DB·SSH·운영 서버를 직접 연결한
-> Claude Code 기반 개발 환경을 자체 구축한다. 운영 35대 규모 시스템의 책임을
-> 직접 감당한 경험을 가진 엔지니어.
+> 33개 고객사 LMS를 개발·운영하는 8년차 백엔드·풀스택 개발자.
 
-## 핵심 역량
-- Java · Spring Boot · MyBatis 백엔드 시스템 개발 7년 이상
-- PostgreSQL · Oracle · MSSQL · MySQL · MongoDB 활용·튜닝
-- Linux 웹/DB 서버 운영 5년 이상, AWS 클라우드 구축·운영
-- Claude Code · MCP 기반 AI 개발 환경 자체 구축
+## 주요 업무 (맑은소프트, 2026.02 ~ 재직)
+- 배포 자동화: 커밋마다 2,000개 파일 자동 컴파일 검사. 배포 agent를 개발해 고객사 33곳 중 30곳에 WAS 재시작 없이 설치. 반영 9초.
+- 개인정보 암호화: 37개 항목 AES-GCM 암호화, 기존 데이터 202만 건 전환. 고객사별 AWS KMS 키 관리. 비밀번호 Argon2id 전환.
+- AI 로그 관제: Fluent Bit로 모은 로그를 Gemini가 공격·장애 14종으로 분류하고 Telegram으로 알림.
+- 맑은 아카이브: 기업교육 서비스 1인 개발(2026.10 ~ 2026.12). 회원 화면 41개, 관리자 화면 약 80개, 코드 약 6.3만 줄.
+- AI 작업 환경: MCP 서버 8종, 작업 지침(스킬) 14종 개발.
 
-## Projects
-- [AI 시장분석 대시보드](https://sectoranalyzerfrontend2026.kopserf.workers.dev): LangGraph 멀티 에이전트(Data·News·Analyst)와 Claude로 미국 섹터 순환매를 분석. 3단계 시그널 교차 검증, FastAPI·APScheduler 자동 배치.
-- [Geo Pixel Board](https://geo-pixel-board.kopserf.workers.dev): 그 장소에 실제로 있어야만 그릴 수 있는 지도 위 실시간 협업 픽셀 캔버스. Cloudflare Durable Objects(셀당 1개) · WebSocket Hibernation · 서버권위 위치 게이트.
-- [좋소판별기](https://jotsopan.vercel.app): 국민연금 공공데이터 55만 사업장으로 중소기업 근무여건 위험도를 추정·시각화. Next.js 15, 무라이브러리 SVG 차트, 컬럼형 JSON·지연 인덱스로 적재량 약 96배 절감.
-- [AI 로그 관제 시스템](https://github.com/macklinkim/log_analyzer): 여러 운영 서버(CentOS·Rocky)의 에러 로그를 Fluent Bit으로 모아 Gemini가 심각도(P1–P3)·근본 원인·조치를 분석. 텔레그램 인라인 버튼으로 IP 차단·음소거 즉시 대응, 서버 횡단 집계로 분산 공격 탐지. 3단계 필터링 게이트로 AI 토큰 절감. Fluent Bit · Python·Flask · Gemini · Supabase · Next.js 14.
-- [Rust MEV 엔진](https://github.com/macklinkim/rust_lmax_mev): 이더리움 멤풀·블록을 읽어 Uniswap V2/V3 교차거래소 차익을 탐지하고 revm으로 로컬 시뮬레이션 후 서명 가능한 번들을 구성하는 LMAX Disruptor 구조 엔진. 20개 Rust 크레이트, 6단계 파이프라인, append-only 저널 결정적 재생. 기본은 fail-closed(키·라이브 제출 없음). Rust · tokio · alloy · revm · RocksDB.
+## 경력
+- 2026.02 ~ 재직: 맑은소프트, 과장
+- 2025.10 ~ 2026.01: ㈜신원, 대리(계약직)
+- 2025.02 ~ 2025.06: ㈜비잉테크, 대리(계약직)
+- 2020.02 ~ 2023.10: 국군 제3707부대, 6급 군무원
+- 2017.08 ~ 2019.01: 대한건설협회, 사원
+- 2016.07 ~ 2017.08: 국민건강보험공단, 주임
+- 2015.03 ~ 2015.10: ㈜티맥스데이터, 연구원
 
-## Engineering
-- MCP 서버 8종 자체 제작(Node.js 6 + Python paramiko 2), 로컬·개발·운영 DB 조회 채널 분리(운영 read-only).
-- Qdrant + Voyage Code 3 임베딩으로 JSP·Java 1,878개 파일 시맨틱 인덱싱.
-- 운영 35대 SSH 안전 배포 도구(병렬·백업·dry-run·카나리) 직접 제작.
-- deny 정책·pre-edit 훅으로 위험 명령을 가드 단에서 차단하는 거버넌스.
+## 개인 프로젝트
+- [Streamix](https://github.com/macklinkim/streamix): gRPC 기반 실시간 방송 플랫폼
+- [AI 시장 분석](https://github.com/macklinkim/sector_analyzer): LangGraph 에이전트 3개로 미국 11개 업종 분석
+- [Geo Pixel Board](https://github.com/macklinkim/geo_pixel_canvas): 그 장소에 있어야만 그릴 수 있는 지도 위 공동 픽셀 캔버스
+- [bench-100k](https://github.com/macklinkim/bench-100k): 10만~30만 건을 다루는 Rust 시각화
+- [AI 로그 분석](https://github.com/macklinkim/log_analyzer): 로그 분류와 Telegram 알림
+- [Rust MEV 엔진](https://github.com/macklinkim/rust_lmax_mev): 연구·교육용 6단계 파이프라인
 
-## Links
+## 링크
 - [GitHub](https://github.com/macklinkim)
 - [Velog](https://velog.io/@mackhokim)
