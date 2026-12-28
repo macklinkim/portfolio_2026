@@ -61,7 +61,7 @@ export function Hero() {
         )}
       </div>
 
-      <div className="relative flex h-full flex-col justify-end px-5 pb-10 md:px-10 lg:justify-center lg:pb-0">
+      <div className="relative flex h-full flex-col justify-end px-5 pb-10 md:px-10 lg:justify-center lg:px-14 lg:pb-0">
         <h1 id="top-title" className="text-[clamp(4.5rem,11.5vw,10.5rem)] leading-none font-semibold tracking-[-0.05em]">
           {profile.name}
         </h1>
@@ -90,7 +90,7 @@ export function Hero() {
         )}
       </div>
 
-      <p className="absolute bottom-8 left-10 hidden items-center gap-3 text-[0.9375rem] text-dust lg:flex">
+      <p className="absolute bottom-8 left-14 hidden items-center gap-3 text-[0.9375rem] text-dust lg:flex">
         웹 서버
         <FlipBoard text={String(count)} length={2} label={`${fleet.webServers}대`} className="text-2xl text-ivory" />
         <span aria-hidden="true">대 가동</span>
